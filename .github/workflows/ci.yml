@@ -7,6 +7,12 @@ on:
 permissions:
   contents: read
   id-token: write
+env:
+  TF_VAR_yourname: jayden
+  TF_VAR_location: centralus
+  TF_VAR_admin_username: labuser
+  TF_VAR_admin_password: ${{ secrets.TF_VAR_ADMIN_PASSWORD }}
+
 jobs:
   terraform:
     name: Terraform Check

@@ -55,12 +55,12 @@ One resource group containing a VNet, an NSG restricted to inbound SSH (22) and 
 │       └── cicd.yml     # CI/CD pipeline (plan on PR, apply on merge)
 ├── main.tf
 ├── variables.tf
-├── terraform.tfvars
+├── terraform.tfvars.example
 ├── screenshots/                # all screenshots referenced below live here
 └── README.md
 ```
 
-> ⚠️ Add `terraform.tfvars` and `*.tfstate*` to `.gitignore` before pushing — the `admin_password` value lives in `terraform.tfvars` in this project.
+> Passwords stay out of Git. `terraform.tfvars` is ignored, and the pipeline reads the admin password from a GitHub Actions secret named `TF_VAR_ADMIN_PASSWORD`.
 
 ---
 
